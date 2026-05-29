@@ -1,0 +1,2 @@
+[console_scripts]
+api-test-designer = api_test_designer.cli:main

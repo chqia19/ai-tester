@@ -1,0 +1,18 @@
+[project]
+name = "api-test-designer"
+version = "0.1.0"
+description = "API Test Case Designer v0 for AI Genie integrations"
+requires-python = ">=3.10"
+dependencies = [
+  "PyYAML>=6.0.1"
+]
+
+[project.scripts]
+api-test-designer = "api_test_designer.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["app"]
+
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"

@@ -1,0 +1,50 @@
+openapi: 3.1.0
+info:
+  title: Order API
+  version: 1.0.0
+servers:
+  - url: https://api.example.com
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+security:
+  - bearerAuth: []
+paths:
+  /orders:
+    post:
+      operationId: createOrder
+      summary: Create an order
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - customer_id
+                - items
+              properties:
+                customer_id:
+                  type: string
+                items:
+                  type: array
+                  items:
+                    type: object
+      responses:
+        "201":
+          description: Created
+        "400":
+          description: Invalid request
+        "401":
+          description: Unauthorized
+  /orders/{order_id}:
+    get:
+      operationId: getOrder
+      summary: Get order detail
+      responses:
+        "200":
+          description: OK
+        "404":
+          description: Not found
